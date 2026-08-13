@@ -1,0 +1,593 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;700;800&display=swap');
+
+.stp-wrap {
+  --cream:#FFF8F0;
+  --lavender:#C9B6E4;
+  --lavender-dk:#9C81C9;
+  --mint:#A8DADC;
+  --coral:#FF8FA3;
+  --plum:#4A3B5C;
+  --gold:#FFD166;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:640px;
+  background:radial-gradient(circle at 30% 20%, #EDE3F7, #D9C9EC 55%, #C4AEDE);
+  font-family:'Nunito',sans-serif;
+  padding:20px 0;
+  box-sizing:border-box;
+}
+
+.stp-phone {
+  position:relative;
+  width:380px;
+  height:640px;
+  background:var(--cream);
+  border-radius:32px;
+  box-shadow:0 24px 60px rgba(74,59,92,0.35), 0 0 0 8px rgba(255,255,255,0.5);
+  overflow:hidden;
+}
+
+.stp-screen {
+  position:absolute;
+  inset:0;
+  display:none;
+  flex-direction:column;
+}
+.stp-screen.active { display:flex; }
+
+/* ---- HOME ---- */
+#stp-home {
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  background:linear-gradient(180deg, #FFF8F0 0%, #F3E7FB 100%);
+  text-align:center;
+  padding:20px;
+}
+.stp-logo { font-size:64px; filter:drop-shadow(0 6px 10px rgba(74,59,92,0.25)); animation: stp-bob 2.4s ease-in-out infinite; }
+@keyframes stp-bob { 0%,100%{transform:translateY(0) rotate(-3deg)} 50%{transform:translateY(-10px) rotate(3deg)} }
+.stp-title {
+  font-family:'Baloo 2', sans-serif;
+  font-weight:800;
+  font-size:34px;
+  color:var(--plum);
+  letter-spacing:1px;
+  margin:0;
+}
+.stp-title span { color:var(--coral); }
+.stp-btn {
+  font-family:'Baloo 2', sans-serif;
+  font-weight:700;
+  font-size:19px;
+  color:#fff;
+  background:var(--lavender-dk);
+  border:none;
+  border-radius:20px;
+  padding:14px 44px;
+  cursor:pointer;
+  box-shadow:0 6px 0 #7E63A8;
+  transition:transform .08s;
+}
+.stp-btn:active { transform:translateY(4px); box-shadow:0 2px 0 #7E63A8; }
+.stp-btn.secondary { background:var(--mint); box-shadow:0 6px 0 #74B3B5; }
+.stp-btn.secondary:active { box-shadow:0 2px 0 #74B3B5; }
+.stp-highscore {
+  font-family:'Baloo 2', sans-serif;
+  font-weight:700;
+  color:var(--plum);
+  background:#fff;
+  border-radius:16px;
+  padding:8px 20px;
+  box-shadow:0 4px 12px rgba(74,59,92,0.15);
+}
+
+/* ---- GAME ---- */
+#stp-game { background:linear-gradient(180deg,#FDF4FF 0%, #EFE3FB 100%); }
+.stp-topbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 16px;
+  font-family:'Baloo 2', sans-serif;
+  font-weight:700;
+  color:var(--plum);
+  font-size:18px;
+}
+.stp-icon-btn {
+  background:#fff;
+  border:none;
+  border-radius:12px;
+  width:36px; height:36px;
+  font-size:17px;
+  cursor:pointer;
+  box-shadow:0 3px 8px rgba(74,59,92,0.18);
+  margin-left:6px;
+}
+.stp-canvas-wrap { position:relative; flex:1; }
+canvas#stp-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+.stp-nexttoy {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px;
+  font-family:'Baloo 2', sans-serif;
+  font-weight:700;
+  color:var(--plum);
+  background:#fff;
+  border-top:2px solid #F0E5FA;
+}
+.stp-next-emoji { font-size:22px; }
+.stp-timer {
+  background:#fff;
+  border-radius:12px;
+  padding:5px 12px;
+  box-shadow:0 3px 8px rgba(74,59,92,0.18);
+}
+.stp-timer.stp-timer-warn {
+  color:var(--coral);
+  animation: stp-pulse 0.6s ease-in-out infinite;
+}
+@keyframes stp-pulse { 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.12);} }
+
+/* ---- OVERLAYS ---- */
+.stp-overlay {
+  position:absolute; inset:0;
+  background:rgba(74,59,92,0.55);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:5;
+}
+.stp-overlay.active { display:flex; }
+.stp-card {
+  background:var(--cream);
+  border-radius:24px;
+  padding:28px 30px;
+  width:250px;
+  text-align:center;
+  box-shadow:0 16px 40px rgba(0,0,0,0.3);
+}
+.stp-card h2 {
+  font-family:'Baloo 2', sans-serif;
+  color:var(--plum);
+  font-size:24px;
+  margin:0 0 16px;
+}
+.stp-card .stp-btn { width:100%; margin:6px 0; box-sizing:border-box; }
+.stp-scoreline { font-family:'Baloo 2',sans-serif; color:var(--plum); font-size:16px; margin:4px 0 16px; }
+.stp-scoreline b { color:var(--coral); }
+
+.stp-burst {
+  position:absolute;
+  pointer-events:none;
+  font-size:22px;
+  animation: stp-pop .6s ease-out forwards;
+}
+@keyframes stp-pop {
+  0% { transform:translate(-50%,-50%) scale(0.4); opacity:1; }
+  100% { transform:translate(-50%,-120%) scale(1.3); opacity:0; }
+}
+</style>
+
+<div class="stp-wrap">
+  <div class="stp-phone" id="stp-phone">
+
+    <!-- HOME -->
+    <div class="stp-screen active" id="stp-home">
+      <div class="stp-logo">🧸</div>
+      <h1 class="stp-title">SOFT TOY<br><span>POP</span></h1>
+      <button class="stp-btn" id="stp-play-btn">▶ PLAY</button>
+      <button class="stp-btn secondary" id="stp-settings-btn">⚙ SETTINGS</button>
+      <div class="stp-highscore">🏆 High Score: <span id="stp-home-best">0</span></div>
+    </div>
+
+    <!-- GAME -->
+    <div class="stp-screen" id="stp-game">
+      <div class="stp-topbar">
+        <span>Score: <span id="stp-score">0</span></span>
+        <span class="stp-timer" id="stp-timer">⏱ 0:60</span>
+        <span>
+          <button class="stp-icon-btn" id="stp-pause-btn" title="Pause">⏸</button>
+          <button class="stp-icon-btn" id="stp-settings-btn2" title="Settings">⚙</button>
+        </span>
+      </div>
+      <div class="stp-canvas-wrap">
+        <canvas id="stp-canvas"></canvas>
+      </div>
+      <div class="stp-nexttoy">Next Toy: <span class="stp-next-emoji" id="stp-next-emoji">🧸</span></div>
+    </div>
+
+    <!-- PAUSE OVERLAY -->
+    <div class="stp-overlay" id="stp-pause-overlay">
+      <div class="stp-card">
+        <h2>PAUSED</h2>
+        <button class="stp-btn" id="stp-resume-btn">▶ Resume</button>
+        <button class="stp-btn secondary" id="stp-restart-btn">🔄 Restart</button>
+        <button class="stp-btn secondary" id="stp-home-btn">🏠 Home</button>
+      </div>
+    </div>
+
+    <!-- SETTINGS OVERLAY -->
+    <div class="stp-overlay" id="stp-settings-overlay">
+      <div class="stp-card">
+        <h2>⚙ Settings</h2>
+        <button class="stp-btn secondary" id="stp-sound-btn">🔊 Sound: On</button>
+        <button class="stp-btn" id="stp-settings-close-btn">Close</button>
+      </div>
+    </div>
+
+    <!-- GAME OVER OVERLAY -->
+    <div class="stp-overlay" id="stp-gameover-overlay">
+      <div class="stp-card">
+        <h2 id="stp-gameover-title">GAME OVER</h2>
+        <div class="stp-scoreline">Score: <b id="stp-final-score">0</b></div>
+        <div class="stp-scoreline">Best: <b id="stp-final-best">0</b></div>
+        <button class="stp-btn" id="stp-again-btn">🔄 Play Again</button>
+        <button class="stp-btn secondary" id="stp-gohome-btn">🏠 Home</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+<script>
+(function(){
+  const TIERS = ["🧸","🐰","🐼","🐘","🐱","🐶"];
+  const RADII = [20, 27, 35, 45, 57, 71];
+  const COLORS = ["#FFD6E0","#FFE8B8","#D8F1D0","#C9E4FF","#E4D4FA","#FFD1B8"];
+
+  const phone = document.getElementById('stp-phone');
+  const screens = {
+    home: document.getElementById('stp-home'),
+    game: document.getElementById('stp-game'),
+  };
+  const overlays = {
+    pause: document.getElementById('stp-pause-overlay'),
+    settings: document.getElementById('stp-settings-overlay'),
+    gameover: document.getElementById('stp-gameover-overlay'),
+  };
+  function showScreen(name){
+    Object.values(screens).forEach(s=>s.classList.remove('active'));
+    screens[name].classList.add('active');
+  }
+  function showOverlay(name){ overlays[name].classList.add('active'); }
+  function hideOverlay(name){ overlays[name].classList.remove('active'); }
+  function hideAllOverlays(){ Object.values(overlays).forEach(o=>o.classList.remove('active')); }
+
+  let soundOn = true;
+  document.getElementById('stp-sound-btn').onclick = (e)=>{
+    soundOn = !soundOn;
+    e.target.textContent = (soundOn?'🔊 Sound: On':'🔇 Sound: Off');
+  };
+  document.getElementById('stp-settings-btn').onclick = ()=> showOverlay('settings');
+  document.getElementById('stp-settings-btn2').onclick = ()=>{ pauseGame(); showOverlay('settings'); };
+  document.getElementById('stp-settings-close-btn').onclick = ()=> hideOverlay('settings');
+
+  async function getBest(){
+    try{
+      const r = await window.storage.get('soft_toy_pop_highscore', false);
+      return r && r.value ? parseInt(r.value,10) : 0;
+    }catch(e){ return 0; }
+  }
+  async function setBest(v){
+    try{ await window.storage.set('soft_toy_pop_highscore', String(v), false); }catch(e){}
+  }
+
+  // ---- Matter.js setup ----
+  const { Engine, World, Bodies, Body, Events, Composite } = Matter;
+  let engine, world, canvas, ctx, W, H, topLineY;
+  let toys = [];
+  let score = 0;
+  let queuedTier = 0;
+  let dropX = 190;
+  let canDrop = true;
+  let running = false;
+  let overflowTimer = 0;
+  let animId = null;
+  let bursts = [];
+
+  const ROUND_SECONDS = 60;
+  let timeLeft = ROUND_SECONDS;
+  let lastFrameTime = 0;
+
+  function initCanvas(){
+    canvas = document.getElementById('stp-canvas');
+    ctx = canvas.getContext('2d');
+    const wrap = canvas.parentElement;
+    resize();
+    window.addEventListener('resize', resize);
+    function resize(){
+      const rect = wrap.getBoundingClientRect();
+      W = canvas.width = rect.width;
+      H = canvas.height = rect.height;
+      topLineY = 60;
+      dropX = W/2;
+    }
+  }
+
+  function randomSpawnTier(){
+    return Math.floor(Math.random()*3); // small tiers only
+  }
+
+  function resetGame(){
+    if (engine) World.clear(world, false);
+    engine = Engine.create();
+    engine.gravity.y = 1.0;
+    world = engine.world;
+    toys = [];
+    score = 0;
+    overflowTimer = 0;
+    timeLeft = ROUND_SECONDS;
+    queuedTier = randomSpawnTier();
+    updateScore();
+    updateNextToy();
+    updateTimer();
+
+    const wallOpts = { isStatic:true, restitution:0.2, friction:0.4, render:{visible:false} };
+    Composite.add(world, [
+      Bodies.rectangle(W/2, H+20, W, 40, wallOpts),       // floor
+      Bodies.rectangle(-15, H/2, 30, H, wallOpts),        // left wall
+      Bodies.rectangle(W+15, H/2, 30, H, wallOpts),       // right wall
+    ]);
+
+    Events.on(engine, 'collisionStart', onCollision);
+  }
+
+  function spawnToy(x, tier){
+    const r = RADII[tier];
+    const body = Bodies.circle(x, topLineY - r - 4, r, {
+      restitution:0.15,
+      friction:0.5,
+      frictionAir:0.001,
+      plugin:{ tier, merging:false }
+    });
+    Composite.add(world, body);
+    toys.push(body);
+    return body;
+  }
+
+  function onCollision(evt){
+    for (const pair of evt.pairs){
+      const a = pair.bodyA, b = pair.bodyB;
+      if (!a.plugin || !b.plugin || a.plugin.tier===undefined || b.plugin.tier===undefined) continue;
+      if (a.plugin.merging || b.plugin.merging) continue;
+      if (a.plugin.tier === b.plugin.tier){
+        a.plugin.merging = true; b.plugin.merging = true;
+        const tier = a.plugin.tier;
+        const mx = (a.position.x + b.position.x)/2;
+        const my = (a.position.y + b.position.y)/2;
+        Composite.remove(world, a);
+        Composite.remove(world, b);
+        toys = toys.filter(t=>t!==a && t!==b);
+        score += (tier+1)*10;
+        updateScore();
+        addBurst(mx, my, tier>=TIERS.length-1 ? '🏆' : '💥');
+        if (tier < TIERS.length-1){
+          spawnToy(mx, my, tier+1);
+          const nb = toys[toys.length-1];
+          Body.setPosition(nb, {x:mx, y:my});
+        } else {
+          score += 100;
+          updateScore();
+        }
+      }
+    }
+  }
+  // fix spawnToy signature usage above (tier,x,y variant)
+  const _origSpawn = spawnToy;
+  spawnToy = function(x, tierOrY, maybeTier){
+    if (maybeTier !== undefined){
+      return _origSpawn(x, maybeTier); // called as (mx, my, tier+1) -> use x, tier
+    }
+    return _origSpawn(x, tierOrY);
+  };
+
+  function addBurst(x,y,emoji){
+    bursts.push({x,y,emoji,t:0});
+  }
+
+  function updateScore(){ document.getElementById('stp-score').textContent = score; }
+  function updateNextToy(){ document.getElementById('stp-next-emoji').textContent = TIERS[queuedTier]; }
+  function updateTimer(){
+    const el = document.getElementById('stp-timer');
+    const t = Math.max(0, Math.ceil(timeLeft));
+    const mins = Math.floor(t/60);
+    const secs = String(t%60).padStart(2,'0');
+    el.textContent = `⏱ ${mins}:${secs}`;
+    el.classList.toggle('stp-timer-warn', t <= 10);
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    // top danger line
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,143,163,0.6)';
+    ctx.setLineDash([6,6]);
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, topLineY);
+    ctx.lineTo(W, topLineY);
+    ctx.stroke();
+    ctx.restore();
+
+    // drop preview
+    if (canDrop && running){
+      ctx.save();
+      ctx.globalAlpha = 0.6;
+      ctx.font = `${RADII[queuedTier]*1.6}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(TIERS[queuedTier], dropX, topLineY - RADII[queuedTier] - 4);
+      ctx.restore();
+      ctx.save();
+      ctx.strokeStyle = 'rgba(74,59,92,0.4)';
+      ctx.setLineDash([4,6]);
+      ctx.beginPath();
+      ctx.moveTo(dropX, topLineY);
+      ctx.lineTo(dropX, H);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    for (const body of toys){
+      const tier = body.plugin.tier;
+      const r = RADII[tier];
+      ctx.save();
+      ctx.translate(body.position.x, body.position.y);
+      ctx.rotate(body.angle);
+      ctx.beginPath();
+      ctx.arc(0,0,r,0,Math.PI*2);
+      ctx.fillStyle = COLORS[tier];
+      ctx.shadowColor = 'rgba(74,59,92,0.25)';
+      ctx.shadowBlur = 6;
+      ctx.shadowOffsetY = 3;
+      ctx.fill();
+      ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+      ctx.font = `${r*1.5}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(TIERS[tier], 0, 0);
+      ctx.restore();
+    }
+
+    // bursts (emoji particles)
+    ctx.save();
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    bursts.forEach(b=>{
+      b.t += 1;
+      const alpha = Math.max(0, 1 - b.t/30);
+      ctx.globalAlpha = alpha;
+      ctx.font = '26px sans-serif';
+      ctx.fillText(b.emoji, b.x, b.y - b.t*1.4);
+    });
+    bursts = bursts.filter(b=>b.t < 30);
+    ctx.restore();
+  }
+
+  function checkGameOver(){
+    let overflowing = false;
+    for (const body of toys){
+      const r = RADII[body.plugin.tier];
+      if (body.position.y - r < topLineY && Math.abs(body.velocity.y) < 0.5){
+        overflowing = true; break;
+      }
+    }
+    if (overflowing){
+      overflowTimer++;
+      if (overflowTimer > 90){ endGame(); }
+    } else {
+      overflowTimer = 0;
+    }
+  }
+
+  function loop(timestamp){
+    if (!running) return;
+    if (!lastFrameTime) lastFrameTime = timestamp || performance.now();
+    const now = timestamp || performance.now();
+    const dt = (now - lastFrameTime) / 1000;
+    lastFrameTime = now;
+
+    timeLeft -= dt;
+    updateTimer();
+    if (timeLeft <= 0){
+      endGame('time');
+      return;
+    }
+
+    Engine.update(engine, 1000/60);
+    checkGameOver();
+    draw();
+    animId = requestAnimationFrame(loop);
+  }
+
+  function pauseGame(){
+    if (!running) return;
+    running = false;
+    cancelAnimationFrame(animId);
+    showOverlay('pause');
+  }
+  function resumeGame(){
+    hideOverlay('pause');
+    running = true;
+    lastFrameTime = 0;
+    loop();
+  }
+
+  async function endGame(reason){
+    running = false;
+    cancelAnimationFrame(animId);
+    document.getElementById('stp-gameover-title').textContent =
+      reason === 'time' ? "TIME'S UP!" : 'GAME OVER';
+    const best = Math.max(score, await getBest());
+    await setBest(best);
+    document.getElementById('stp-final-score').textContent = score;
+    document.getElementById('stp-final-best').textContent = best;
+    showOverlay('gameover');
+  }
+
+  function startGame(){
+    hideAllOverlays();
+    showScreen('game');
+    if (!canvas) initCanvas();
+    resetGame();
+    running = true;
+    canDrop = true;
+    lastFrameTime = 0;
+    loop();
+  }
+
+  function getPointerX(e){
+    const rect = canvas.getBoundingClientRect();
+    const clientX = (e.touches && e.touches[0]) ? e.touches[0].clientX : e.clientX;
+    let x = clientX - rect.left;
+    const r = RADII[queuedTier];
+    return Math.max(r+5, Math.min(W-r-5, x));
+  }
+
+  function bindCanvasEvents(){
+    canvas.addEventListener('mousemove', e=>{ if(running) dropX = getPointerX(e); });
+    canvas.addEventListener('touchmove', e=>{ if(running){ dropX = getPointerX(e); e.preventDefault(); } }, {passive:false});
+    function doDrop(e){
+      if (!running || !canDrop) return;
+      const x = getPointerX(e);
+      spawnToy(x, queuedTier);
+      canDrop = false;
+      queuedTier = randomSpawnTier();
+      updateNextToy();
+      setTimeout(()=>{ canDrop = true; }, 550);
+    }
+    canvas.addEventListener('click', doDrop);
+    canvas.addEventListener('touchstart', e=>{ doDrop(e); e.preventDefault(); }, {passive:false});
+  }
+
+  // ---- wiring ----
+  document.getElementById('stp-play-btn').onclick = async ()=>{
+    document.getElementById('stp-home-best').textContent = await getBest();
+    startGame();
+    if (!canvas.dataset.bound){ bindCanvasEvents(); canvas.dataset.bound='1'; }
+  };
+  document.getElementById('stp-pause-btn').onclick = pauseGame;
+  document.getElementById('stp-resume-btn').onclick = resumeGame;
+  document.getElementById('stp-restart-btn').onclick = ()=>{ hideOverlay('pause'); startGame(); };
+  document.getElementById('stp-home-btn').onclick = async ()=>{
+    hideAllOverlays();
+    running = false;
+    cancelAnimationFrame(animId);
+    document.getElementById('stp-home-best').textContent = await getBest();
+    showScreen('home');
+  };
+  document.getElementById('stp-again-btn').onclick = ()=>{ hideAllOverlays(); startGame(); };
+  document.getElementById('stp-gohome-btn').onclick = async ()=>{
+    hideAllOverlays();
+    document.getElementById('stp-home-best').textContent = await getBest();
+    showScreen('home');
+  };
+
+  (async ()=>{ document.getElementById('stp-home-best').textContent = await getBest(); })();
+})();
+</script>
